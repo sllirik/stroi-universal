@@ -1,4 +1,4 @@
-import { createContext, FormEvent, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, FormEvent, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Search, ShoppingBag, Menu, X, ChevronRight, Truck, ShieldCheck, Headphones, SlidersHorizontal, Plus, Minus, Trash2 } from 'lucide-react'
 import { categories, products } from './data/products'
@@ -30,7 +30,7 @@ function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { localStorage.setItem('stroi-universal-cart', JSON.stringify(items)) }, [items])
   const add = (productId: string) => setItems(current => {
     const found = current.find(item => item.productId === productId)
-    return found ? current.map(item => item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { productId, quantity: 1 }]
+    return found ? current.map(item => item.productId === productId ? { ...item, quantity: Math.min(99, item.quantity + 1) } : item) : [...current, { productId, quantity: 1 }]
   })
   const setQuantity = (productId: string, quantity: number) => setItems(current => quantity < 1 ? current.filter(item => item.productId !== productId) : current.map(item => item.productId === productId ? { ...item, quantity: Math.min(99, quantity) } : item))
   const remove = (productId: string) => setItems(current => current.filter(item => item.productId !== productId))
@@ -173,49 +173,99 @@ function CartPage() {
 
 
 function CheckoutPage() {
-  const { items } = useCart()
+  const { items, clear } = useCart()
+  const apiUrl = import.meta.env.VITE_TEST_ORDER_API_URL?.trim().replace(/\/$/, '')
+  const requestId = useRef<string | null>(null)
+  const submitting = useRef(false)
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState('')
+  const [receipt, setReceipt] = useState<{ number: number; total: string } | null>(null)
   const [delivery, setDelivery] = useState<'pickup' | 'delivery'>('pickup')
   const cartProducts = items.map(item => ({ ...item, product: products.find(p => p.id === item.productId) })).filter(item => item.product)
   const total = cartProducts.reduce((sum, item) => sum + item.product!.price * item.quantity, 0)
   const count = cartProducts.reduce((sum, item) => sum + item.quantity, 0)
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!apiUrl || submitting.current || !cartProducts.length) return
+    const fields = new FormData(event.currentTarget)
+    submitting.current = true
+    setPending(true)
+    setError('')
+    try {
+      requestId.current ??= crypto.randomUUID()
+      const response = await fetch(apiUrl + '/api/test-orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requestId: requestId.current, items: cartProducts.map(({ productId, quantity }) => ({ productId, quantity })),
+          method: delivery, name: fields.get('name'), phone: fields.get('phone'), email: fields.get('email'),
+          address: fields.get('address'), comment: fields.get('comment'),
+        }),
+        signal: AbortSignal.timeout(10000),
+      })
+      const data = await response.json()
+      if (!response.ok) {
+        setError(typeof data?.error === 'string' ? data.error : 'Не удалось сохранить тестовый заказ.')
+        return
+      }
+      if (!Number.isSafeInteger(data?.number) || typeof data?.total !== 'string' || !/^\d+\.\d{2}$/.test(data.total)) {
+        throw new Error('Invalid receipt')
+      }
+      setReceipt(data)
+      clear()
+    } catch {
+      setError('Не удалось получить подтверждение от сервера. Попробуйте ещё раз: корзина сохранена.')
+    } finally {
+      submitting.current = false
+      setPending(false)
+    }
+  }
+
+  if (receipt) return <main className="container checkout-page"><div className="cart-empty" role="status">
+    <ShoppingBag size={42}/><h1>Тестовый заказ №{receipt.number} сохранён</h1>
+    <p>Сумма товаров: {rub(Number(receipt.total))}. Оплата не взималась.</p>
+    <Link className="primary-button" to="/catalog">Вернуться в каталог <ArrowRight size={17}/></Link>
+  </div></main>
 
   if (!cartProducts.length) return <main className="container checkout-page"><div className="breadcrumbs"><Link to="/">Главная</Link><ChevronRight size={14}/><Link to="/cart">Корзина</Link><ChevronRight size={14}/><span>Оформление</span></div><div className="cart-empty"><ShoppingBag size={42}/><h1>Сначала добавьте товары</h1><p>В корзине пока нет товаров для оформления.</p><Link className="primary-button" to="/catalog">Перейти в каталог <ArrowRight size={17}/></Link></div></main>
 
   return <main className="container checkout-page">
     <div className="breadcrumbs"><Link to="/">Главная</Link><ChevronRight size={14}/><Link to="/cart">Корзина</Link><ChevronRight size={14}/><span>Оформление заказа</span></div>
     <div className="checkout-heading"><span className="eyebrow">ПОСЛЕДНИЙ ШАГ ПЕРЕД ЗАКАЗОМ</span><h1>Оформление заказа</h1><p>Укажите контактные данные и предпочтительный способ получения</p></div>
-    <div className="checkout-layout">
+    <form className="checkout-layout" onSubmit={submit} onChange={() => { requestId.current = null }}>
       <section className="checkout-form-panel">
         <div className="checkout-section">
           <h2><span>1</span> Контактные данные</h2>
           <div className="checkout-fields">
-            <label>Ваше имя<input type="text" autoComplete="name" placeholder="Как к вам обращаться" disabled /></label>
-            <label>Телефон<input type="tel" autoComplete="tel" placeholder="+7 (___) ___-__-__" disabled /></label>
-            <label className="checkout-full">Электронная почта <small>Необязательно</small><input type="email" autoComplete="email" placeholder="name@example.ru" disabled /></label>
+            <label>Ваше имя<input type="text" autoComplete="name" placeholder="Тестовый покупатель" name="name" required minLength={2} maxLength={100} disabled={!apiUrl || pending} /></label>
+            <label>Телефон<input type="tel" autoComplete="tel" placeholder="+7 (___) ___-__-__" name="phone" required maxLength={32} disabled={!apiUrl || pending} /></label>
+            <label className="checkout-full">Электронная почта <small>Необязательно</small><input type="email" autoComplete="email" placeholder="name@example.test" name="email" maxLength={254} disabled={!apiUrl || pending} /></label>
           </div>
         </div>
         <div className="checkout-section">
           <h2><span>2</span> Получение заказа</h2>
           <div className="delivery-options">
-            <button type="button" className={delivery === 'pickup' ? 'delivery-option selected' : 'delivery-option'} onClick={() => setDelivery('pickup')}><b>Самовывоз</b><small>Адрес и время согласуем с продавцом</small></button>
-            <button type="button" className={delivery === 'delivery' ? 'delivery-option selected' : 'delivery-option'} onClick={() => setDelivery('delivery')}><b>Доставка</b><small>Стоимость и сроки уточняются</small></button>
+            <button type="button" className={delivery === 'pickup' ? 'delivery-option selected' : 'delivery-option'} aria-pressed={delivery === 'pickup'} disabled={pending} onClick={() => { if (delivery !== 'pickup') requestId.current = null; setDelivery('pickup') }}><b>Самовывоз</b><small>Адрес и время согласуем с продавцом</small></button>
+            <button type="button" className={delivery === 'delivery' ? 'delivery-option selected' : 'delivery-option'} aria-pressed={delivery === 'delivery'} disabled={pending} onClick={() => { if (delivery !== 'delivery') requestId.current = null; setDelivery('delivery') }}><b>Доставка</b><small>Стоимость и сроки уточняются</small></button>
           </div>
-          {delivery === 'delivery' && <label className="checkout-address">Адрес доставки<input type="text" placeholder="Город, улица, дом, квартира" disabled /></label>}
+          {delivery === 'delivery' && <label className="checkout-address">Адрес доставки<input type="text" placeholder="Тестовый адрес" name="address" required minLength={5} maxLength={300} disabled={!apiUrl || pending} /></label>}
         </div>
         <div className="checkout-section">
           <h2><span>3</span> Комментарий к заказу</h2>
-          <textarea placeholder="Например, удобное время для звонка" rows={3} disabled />
+          <textarea placeholder="Например, удобное время для звонка" rows={3} name="comment" maxLength={500} disabled={!apiUrl || pending} />
         </div>
-        <div className="checkout-notice"><b>Оформление пока не подключено</b><p>Это предварительный экран. Данные не отправляются и не сохраняются. После настройки сервера добавим отправку заказа, подтверждение наличия и безопасную оплату.</p></div>
+        <div className="checkout-notice">{apiUrl ? <><b>Тестовый режим</b><p>Используйте вымышленные контакты. Заказ не передаётся продавцу, оплата и отправка не выполняются.</p></> : <><b>Оформление пока не подключено</b><p>Это демонстрация. Данные не отправляются и не сохраняются.</p></>}</div>
+        {error && <p className="checkout-notice" role="alert">{error}</p>}
       </section>
       <aside className="checkout-summary">
         <h2>Ваш заказ</h2>
         {cartProducts.map(({product, quantity}) => <div className="checkout-summary-item" key={product!.id}><span>{product!.name} × {quantity}</span><b>{rub(product!.price * quantity)}</b></div>)}
         <div className="checkout-summary-total"><span>Товаров: {count}</span><strong>{rub(total)}</strong></div>
-        <button className="primary-button checkout-submit" disabled>Заказать — скоро будет доступно</button>
+        <button className="primary-button checkout-submit" type="submit" disabled={!apiUrl || pending}>{pending ? 'Сохраняем…' : apiUrl ? 'Оформить тестовый заказ' : 'Оформление недоступно'}</button>
         <Link to="/cart" className="continue-shopping">Вернуться в корзину</Link>
       </aside>
-    </div>
+    </form>
   </main>
 }
 

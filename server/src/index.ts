@@ -3,11 +3,13 @@ import cors from 'cors'
 import express from 'express'
 import helmet from 'helmet'
 import { PrismaClient } from '@prisma/client'
+import { testOrders } from './test-orders.js'
 
 const app = express()
 const prisma = new PrismaClient()
+const allowTestOrders = process.env.TEST_ORDERS_ENABLED === 'true'
 const port = Number(process.env.PORT ?? 4000)
-const allowedOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:5173')
+const allowedOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean)
@@ -42,6 +44,8 @@ app.get('/api/health', async (_request, response) => {
   })
 })
 
+if (allowTestOrders) app.use('/api/test-orders', testOrders(prisma))
+
 app.use((_request, response) => {
   response.status(404).json({ error: 'Маршрут не найден' })
 })
@@ -54,7 +58,8 @@ app.use((error: unknown, _request: express.Request, response: express.Response, 
   response.status(500).json({ error: 'Внутренняя ошибка сервера' })
 })
 
-const server = app.listen(port, () => {
+const server = allowTestOrders ? app.listen(port, '127.0.0.1') : app.listen(port)
+server.on('listening', () => {
   console.log(`СтройуниВЕРсал API запущен на порту ${port}`)
 })
 

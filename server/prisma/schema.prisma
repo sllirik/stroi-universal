@@ -146,7 +146,7 @@ model Order {
   userId          String?       @db.Uuid
   status          OrderStatus   @default(NEW)
   customerName    String
-  customerEmail   String
+  customerEmail   String?
   customerPhone   String
   deliveryMethod  String
   deliveryAddress String?

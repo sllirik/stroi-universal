@@ -9,7 +9,8 @@
     "start": "node dist/index.js",
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate",
-    "prisma:migrate": "prisma migrate dev"
+    "prisma:migrate": "prisma migrate dev",
+    "seed:test": "node --import tsx scripts/seed-test-catalog.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
