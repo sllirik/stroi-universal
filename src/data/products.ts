@@ -1,28 +1,24 @@
+import imported from './vk-catalog.json'
+
 export type Product = {
   id: string
   name: string
   category: string
-  price: number
-  image: string
+  price: number | null
+  image?: string
+  assortment?: boolean
+  sourceUrl?: string
   description: string
   specs: { label: string; value: string }[]
   featured?: boolean
 }
 
-export const categories = [
-  { id: 'finishing', name: 'Отделочные материалы', count: '24 товара', icon: '▧' },
-  { id: 'adhesives', name: 'Клей и герметик', count: '167 товаров', icon: '◈' },
-  { id: 'roofing', name: 'Кровельные материалы', count: '5 товаров', icon: '⌂' },
-  { id: 'tools', name: 'Инструменты', count: 'Каталог', icon: '⚒' },
-]
-
-export const products: Product[] = [
+const legacy: Product[] = [
   {
     id: 'bram-aups-130',
     name: 'Насосная станция BRAM AUPS 130',
-    category: 'tools',
+    category: 'water',
     price: 5485,
-    image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=85',
     description: 'Насосная станция для водоснабжения дома, дачи и полива участка. Характеристики приведены по материалам предоставленного скриншота сообщества; перед публикацией их необходимо сверить с паспортом производителя.',
     featured: true,
     specs: [
@@ -39,9 +35,8 @@ export const products: Product[] = [
   {
     id: 'eurocube-1000',
     name: 'Еврокуб 1000 л',
-    category: 'tools',
+    category: 'tanks',
     price: 10500,
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85',
     description: 'Ёмкость для хранения и транспортировки технических жидкостей. Комплектацию и состояние необходимо уточнить у продавца.',
     specs: [
       { label: 'Объём', value: '1000 л' },
@@ -50,10 +45,9 @@ export const products: Product[] = [
   },
   {
     id: 'ladder-perilla',
-    name: 'Стремянка стальная Perilla',
+    name: 'Стремянка стальная',
     category: 'tools',
     price: 2285,
-    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=85',
     description: 'Стальная стремянка для бытовых и ремонтных работ. Количество ступеней и допустимую нагрузку нужно подтвердить по конкретной модели.',
     specs: [
       { label: 'Материал', value: 'Сталь' },
@@ -61,3 +55,23 @@ export const products: Product[] = [
     ],
   },
 ]
+
+export const catalogSourceUrl = 'https://m.vk.ru/magazinstroyuniversal'
+const highlights = new Set(['vk-029', 'vk-040'])
+export const products: Product[] = [
+  ...legacy.map(product => ({ ...product, sourceUrl: product.id === 'bram-aups-130' ? catalogSourceUrl : undefined })),
+  ...imported.products.map(product => ({
+    ...product, sourceUrl: catalogSourceUrl,
+    featured: highlights.has(product.id),
+  })),
+]
+export const categories = imported.categories.map(category => ({
+  ...category,
+  count: products.filter(product => !product.assortment && product.category === category.id).length,
+}))
+export const categoryById = new Map(categories.map(category => [category.id, category]))
+export const productById = new Map(products.map(product => [product.id, product]))
+
+export function isPriced(product: Product | undefined): product is Product & { price: number } {
+  return !!product && !product.assortment && product.price !== null
+}

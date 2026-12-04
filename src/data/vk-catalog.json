@@ -1,0 +1,980 @@
+{
+  "categories": [
+    {
+      "id": "water",
+      "name": "Водоснабжение",
+      "icon": "◈"
+    },
+    {
+      "id": "doors",
+      "name": "Двери",
+      "icon": "▯"
+    },
+    {
+      "id": "heating",
+      "name": "Отопление",
+      "icon": "♨"
+    },
+    {
+      "id": "tools",
+      "name": "Инструменты",
+      "icon": "⚒"
+    },
+    {
+      "id": "generators",
+      "name": "Электропитание",
+      "icon": "ϟ"
+    },
+    {
+      "id": "plumbing",
+      "name": "Сантехника",
+      "icon": "◉"
+    },
+    {
+      "id": "electrical",
+      "name": "Электрика",
+      "icon": "ϟ"
+    },
+    {
+      "id": "tanks",
+      "name": "Ёмкости",
+      "icon": "◫"
+    },
+    {
+      "id": "pools",
+      "name": "Бассейны",
+      "icon": "≈"
+    },
+    {
+      "id": "drainage",
+      "name": "Водоотведение",
+      "icon": "◈"
+    },
+    {
+      "id": "water-heaters",
+      "name": "Горячее водоснабжение",
+      "icon": "♨"
+    },
+    {
+      "id": "sewer",
+      "name": "Канализация",
+      "icon": "◉"
+    },
+    {
+      "id": "climate",
+      "name": "Климат",
+      "icon": "✳"
+    },
+    {
+      "id": "paint",
+      "name": "Краски и эмали",
+      "icon": "▧"
+    },
+    {
+      "id": "sheets",
+      "name": "Листовые материалы",
+      "icon": "▤"
+    },
+    {
+      "id": "lighting",
+      "name": "Освещение",
+      "icon": "☼"
+    },
+    {
+      "id": "finishing",
+      "name": "Отделка",
+      "icon": "▧"
+    },
+    {
+      "id": "irrigation",
+      "name": "Полив",
+      "icon": "≈"
+    },
+    {
+      "id": "supplies",
+      "name": "Расходники и инструменты",
+      "icon": "⚒"
+    },
+    {
+      "id": "outdoors",
+      "name": "Сад и отдых",
+      "icon": "✳"
+    },
+    {
+      "id": "garden-tools",
+      "name": "Садовая техника",
+      "icon": "⚒"
+    },
+    {
+      "id": "welding",
+      "name": "Сварка",
+      "icon": "ϟ"
+    },
+    {
+      "id": "mixes",
+      "name": "Сухие смеси",
+      "icon": "▤"
+    },
+    {
+      "id": "pipe-fittings",
+      "name": "Трубы и фитинги",
+      "icon": "◈"
+    },
+    {
+      "id": "insulation",
+      "name": "Утеплители",
+      "icon": "▤"
+    },
+    {
+      "id": "water-filters",
+      "name": "Фильтрация воды",
+      "icon": "◈"
+    }
+  ],
+  "products": [
+    {
+      "id": "vk-001",
+      "name": "Портативная электростанция GOKCL NEO3600",
+      "category": "generators",
+      "price": null,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-002",
+      "name": "Портативная электростанция GOKCL, 2000 Вт",
+      "category": "generators",
+      "price": null,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-003",
+      "name": "Портативная электростанция REDBO RES-1600",
+      "category": "generators",
+      "price": null,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-004",
+      "name": "Бензогенератор Black Coal BC-3300E",
+      "category": "generators",
+      "price": null,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-005",
+      "name": "Бензогенератор инверторный Black Coal BC-IGG-5000CK PRO",
+      "category": "generators",
+      "price": null,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-006",
+      "name": "Входная дверь Терра, миндаль",
+      "category": "doors",
+      "price": 27510,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-007",
+      "name": "Насосная станция Pumpman PYRZ450E",
+      "category": "water",
+      "price": 16285,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-008",
+      "name": "Удлинитель на катушке DOMTOK, 20 м",
+      "category": "electrical",
+      "price": 2400,
+      "description": "4 гнезда; 3700 Вт",
+      "specs": []
+    },
+    {
+      "id": "vk-009",
+      "name": "Удлинитель на катушке DOMTOK, 40 м",
+      "category": "electrical",
+      "price": 3650,
+      "description": "4 гнезда; 3700 Вт",
+      "specs": []
+    },
+    {
+      "id": "vk-010",
+      "name": "Тепловентилятор IRIT, 2000 Вт",
+      "category": "climate",
+      "price": 1270,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-011",
+      "name": "Реле напряжения Барьер 41А",
+      "category": "electrical",
+      "price": 1930,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-012",
+      "name": "Реле напряжения",
+      "category": "electrical",
+      "price": 2355,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-013",
+      "name": "Подвесной аккумуляторный фонарь Lushere",
+      "category": "lighting",
+      "price": 740,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-014",
+      "name": "Аккумуляторная лампа 15 Вт, E27",
+      "category": "lighting",
+      "price": 665,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-015",
+      "name": "Входная дверь Ferroni, 9 см, серебро, ривьера айс, царга",
+      "category": "doors",
+      "price": 25900,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-016",
+      "name": "Входная дверь Изотерма, медный антик, орех тёмный",
+      "category": "doors",
+      "price": 35200,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-017",
+      "name": "Входная дверь Кантри, эмалит белый",
+      "category": "doors",
+      "price": 34500,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-018",
+      "name": "Автоматическая насосная станция JEMIX 88401",
+      "category": "water",
+      "price": 7600,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-019",
+      "name": "Насосная станция PUMPMAN AJET100 ECO",
+      "category": "water",
+      "price": 12780,
+      "description": "48 л/мин; напор 42 м",
+      "specs": []
+    },
+    {
+      "id": "vk-020",
+      "name": "Инверторный генератор Black Coal BC-IQGG-4000",
+      "category": "generators",
+      "price": null,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-021",
+      "name": "Инверторный генератор Black Coal BCE-5000",
+      "category": "generators",
+      "price": null,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-022",
+      "name": "Бензогенератор инверторный Edon PT-4000C",
+      "category": "generators",
+      "price": null,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-023",
+      "name": "Гибридный генератор GRS3000GB / 3000GR",
+      "category": "generators",
+      "price": null,
+      "description": "3 кВт; бензин/газ",
+      "specs": []
+    },
+    {
+      "id": "vk-024",
+      "name": "Генератор Gros End G-4000S",
+      "category": "generators",
+      "price": null,
+      "description": "3,5 кВт; электростартер Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-025",
+      "name": "Газовый котёл Midea MGB-13-2F NEMAN",
+      "category": "heating",
+      "price": 43500,
+      "description": "13 кВт; два контура; настенный",
+      "specs": []
+    },
+    {
+      "id": "vk-026",
+      "name": "Газовый котёл Midea MGB-24-2F SURA",
+      "category": "heating",
+      "price": 52500,
+      "description": "24 кВт; два контура; настенный",
+      "specs": []
+    },
+    {
+      "id": "vk-027",
+      "name": "Входная дверь Прайм",
+      "category": "doors",
+      "price": 22810,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-028",
+      "name": "Входная дверь",
+      "category": "doors",
+      "price": 36250,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-029",
+      "name": "Водонагреватель электрический Haier, 10 л",
+      "category": "water-heaters",
+      "price": 9405,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-030",
+      "name": "Водонагреватель Haier, 15 л",
+      "category": "water-heaters",
+      "price": 9900,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-031",
+      "name": "Фекальный погружной насос",
+      "category": "drainage",
+      "price": 9595,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-032",
+      "name": "Электрический котёл Midea Volta",
+      "category": "heating",
+      "price": 41000,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-033",
+      "name": "Электрический конвектор Oasis КН-20 (U)",
+      "category": "heating",
+      "price": 4000,
+      "description": "2000 Вт; регулируемый термостат Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-034",
+      "name": "Конвектор Oasis KPO-20",
+      "category": "heating",
+      "price": 2270,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-035",
+      "name": "Генератор Redbo / Edon, ручной стартер",
+      "category": "generators",
+      "price": 31200,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-036",
+      "name": "Генератор Redbo / Edon",
+      "category": "generators",
+      "price": 33200,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-037",
+      "name": "Ёмкость прямоугольная SK Гранд, 500 л",
+      "category": "tanks",
+      "price": 12665,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-038",
+      "name": "Бак для воды вертикальный V990",
+      "category": "tanks",
+      "price": 15495,
+      "description": "На плакате: «на одну тонну» Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-039",
+      "name": "Промышленный фен Procraft PH-2100",
+      "category": "tools",
+      "price": 1680,
+      "description": "2100 Вт; 4 насадки Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-040",
+      "name": "Дрель ударная Procraft PS1650",
+      "category": "tools",
+      "price": 4100,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-041",
+      "name": "Погружной центробежный насос Alpha Pompe, вариант 1",
+      "category": "water",
+      "price": 10235,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-042",
+      "name": "Погружной центробежный насос Alpha Pompe, вариант 2",
+      "category": "water",
+      "price": 10115,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-043",
+      "name": "Центробежный насос Koer",
+      "category": "water",
+      "price": 22820,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-044",
+      "name": "Входная дверь под заказ",
+      "category": "doors",
+      "price": 13110,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-045",
+      "name": "Входная дверь",
+      "category": "doors",
+      "price": 46810,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-046",
+      "name": "Душевая система с тропическим душем Светлая",
+      "category": "plumbing",
+      "price": 7735,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-047",
+      "name": "Душевая система с тропическим душем Тёмная",
+      "category": "plumbing",
+      "price": 8180,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-048",
+      "name": "Насосная станция PROFLINE",
+      "category": "water",
+      "price": 11240,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-049",
+      "name": "Умная насосная станция Koer MASTER",
+      "category": "water",
+      "price": 13960,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-050",
+      "name": "Канализационный люк 60 × 60 см",
+      "category": "sewer",
+      "price": 1775,
+      "description": "Нагрузка до 1500 кг по плакату",
+      "specs": []
+    },
+    {
+      "id": "vk-051",
+      "name": "Колба для фильтра Одинарная",
+      "category": "water-filters",
+      "price": 700,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-052",
+      "name": "Колба для фильтра Двойная",
+      "category": "water-filters",
+      "price": 1510,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-053",
+      "name": "Комплект универсальных фильтров RND",
+      "category": "water-filters",
+      "price": null,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-054",
+      "name": "Межкомнатная дверь Tandoor, модель 400, белая",
+      "category": "doors",
+      "price": 6360,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-055",
+      "name": "Межкомнатная дверь Tandoor, тёмная",
+      "category": "doors",
+      "price": 6360,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-056",
+      "name": "Входная дверь Тёмная с белой внутренней панелью",
+      "category": "doors",
+      "price": 29310,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-057",
+      "name": "Входная дверь Фрея",
+      "category": "doors",
+      "price": null,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-058",
+      "name": "Скважинный насос Водолей",
+      "category": "water",
+      "price": 14880,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-059",
+      "name": "Ножницы-труборез 42 мм",
+      "category": "tools",
+      "price": 720,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-060",
+      "name": "Триммер аккумуляторный",
+      "category": "garden-tools",
+      "price": 2100,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-061",
+      "name": "Краска для стен и потолка Q8, 13 кг",
+      "category": "paint",
+      "price": 1330,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-062",
+      "name": "Фасадная краска Q8, 13 кг",
+      "category": "paint",
+      "price": 2090,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-063",
+      "name": "Быстросохнущая эмаль Престиж, 0,9 кг",
+      "category": "paint",
+      "price": 635,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-064",
+      "name": "Эмаль для пола Престиж, 2,8 кг",
+      "category": "paint",
+      "price": 1715,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-065",
+      "name": "Молотковая эмаль Престиж, 2,5 кг",
+      "category": "paint",
+      "price": 2195,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-066",
+      "name": "Точильный станок Procraft 200 PAE1250",
+      "category": "tools",
+      "price": 7840,
+      "description": "200 мм; 3450 об/мин",
+      "specs": []
+    },
+    {
+      "id": "vk-067",
+      "name": "Маска сварочная «хамелеон» Spark Lux SL-965",
+      "category": "welding",
+      "price": 1040,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-068",
+      "name": "Набор инструментов в кейсе Technotide, 108 предметов",
+      "category": "tools",
+      "price": 3960,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-069",
+      "name": "Шланг Horke, 3/4″ × 25 м",
+      "category": "irrigation",
+      "price": 3040,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-070",
+      "name": "Средство для снижения pH pH-минус, малая упаковка",
+      "category": "pools",
+      "price": 420,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-071",
+      "name": "Средство для бассейна Средняя упаковка, название не читается",
+      "category": "pools",
+      "price": 505,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-072",
+      "name": "Средство для снижения pH pH-минус, большая упаковка",
+      "category": "pools",
+      "price": 1065,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-073",
+      "name": "Средство для обработки воды Пергидроль, 5 л",
+      "category": "pools",
+      "price": 1270,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-074",
+      "name": "Средство для обработки воды Альгицид синий, 5 л",
+      "category": "pools",
+      "price": 1245,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-075",
+      "name": "Средство для обработки воды Быстрый хлор, 5 л",
+      "category": "pools",
+      "price": 1130,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-076",
+      "name": "Стартовая сухая смесь Knauf Старт, 25 кг",
+      "category": "mixes",
+      "price": 490,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-077",
+      "name": "Финишная сухая смесь Knauf Финиш, 25 кг",
+      "category": "mixes",
+      "price": 590,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-078",
+      "name": "Цемент Новороссийский М500, 25 кг",
+      "category": "mixes",
+      "price": 475,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-079",
+      "name": "Умный водонагреватель Royal Thermo, 50 л",
+      "category": "water-heaters",
+      "price": null,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-080",
+      "name": "Водонагреватель Oasis, 50 л",
+      "category": "water-heaters",
+      "price": 17895,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-081",
+      "name": "Мангал Разборный",
+      "category": "outdoors",
+      "price": 2240,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-082",
+      "name": "Древесный уголь Luxov, 3 кг",
+      "category": "outdoors",
+      "price": 265,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-083",
+      "name": "Древесный уголь Luxov, 5 кг",
+      "category": "outdoors",
+      "price": 450,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-084",
+      "name": "Мойка / умывальник Чёрная, модель не указана",
+      "category": "plumbing",
+      "price": 6640,
+      "description": "На плакате: нержавеющая сталь Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-085",
+      "name": "Фильтр обратного осмоса Барьер ПРОФИ ОСМО 100 Boost",
+      "category": "water-filters",
+      "price": 18510,
+      "description": "С насосом повышения давления",
+      "specs": []
+    },
+    {
+      "id": "vk-086",
+      "name": "Фильтр обратного осмоса Барьер ПРОФИ ОСМО",
+      "category": "water-filters",
+      "price": 12765,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-087",
+      "name": "Входная дверь Серая металлическая",
+      "category": "doors",
+      "price": null,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-088",
+      "name": "Тумба с умывальником 55 см, тёмная",
+      "category": "plumbing",
+      "price": 7000,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-089",
+      "name": "Тумба с умывальником 60 см, светлая",
+      "category": "plumbing",
+      "price": 7560,
+      "description": "",
+      "specs": []
+    },
+    {
+      "id": "vk-090",
+      "name": "Смеситель с гибким изливом Белый излив",
+      "category": "plumbing",
+      "price": null,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-091",
+      "name": "Насосная станция PROFLINE BASIC 600/35 S",
+      "category": "water",
+      "price": null,
+      "description": "600 Вт; напор 35 м; бак 19 л",
+      "specs": []
+    },
+    {
+      "id": "vk-092",
+      "name": "Стремянка Красная, 5 ступеней",
+      "category": "tools",
+      "price": null,
+      "description": "Модель или характеристики уточняются.",
+      "specs": []
+    },
+    {
+      "id": "vk-assort-093",
+      "name": "Строительные расходники и инструменты для ремонта",
+      "category": "supplies",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-094",
+      "name": "Провода и гофры",
+      "category": "electrical",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-095",
+      "name": "Трубы ПВХ 20, 25, 30 мм и комплектующие",
+      "category": "pipe-fittings",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-096",
+      "name": "Канализационные ПВХ-трубы разных размеров и комплектующие",
+      "category": "sewer",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-097",
+      "name": "OSB 1,22 × 2,44 м, толщины 6/9/12 мм",
+      "category": "sheets",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-098",
+      "name": "Пеноплекс 600 × 1200 мм, толщины 2/3/4/5 см",
+      "category": "insulation",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-099",
+      "name": "Пенопласт М25 1 × 1 м, толщины 2/3/4/5 см",
+      "category": "insulation",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-100",
+      "name": "Смесители для кухни и ванной, разные модели",
+      "category": "plumbing",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-101",
+      "name": "Пластиковые панели ПВХ, разные цвета и фактуры",
+      "category": "finishing",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-102",
+      "name": "Подборка входных и межкомнатных дверей, разные модели",
+      "category": "doors",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-103",
+      "name": "Унитазы в ассортименте",
+      "category": "plumbing",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    },
+    {
+      "id": "vk-assort-104",
+      "name": "Баки для воды разных объёмов",
+      "category": "tanks",
+      "price": null,
+      "description": "В публикации показан ассортимент. Состав и цены уточняются.",
+      "specs": [],
+      "assortment": true
+    }
+  ]
+}
