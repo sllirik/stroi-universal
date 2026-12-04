@@ -47,6 +47,12 @@ function CartProvider({ children }: { children: React.ReactNode }) {
   return <CartContext.Provider value={{ items, add, setQuantity, remove, clear }}>{children}</CartContext.Provider>
 }
 
+const brandLogoUrl = new URL('./assets/stroi-logo.png', import.meta.url).href
+
+function BrandLogo() {
+  return <img className="brand-logo" src={brandLogoUrl} width={309} height={210} alt="" />
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -65,7 +71,7 @@ function Header() {
       <div className="topline"><div className="container topline-inner"><span>Товары для строительства, ремонта и дома</span><span>Поможем с выбором и ответим на вопросы</span></div></div>
       <div className="container header-main">
         <Link to="/" className="brand" aria-label="СтройуниВЕРсал — главная">
-          <span className="brand-mark"><span className="brand-tree">✳</span><span className="brand-house">⌂</span></span>
+          <BrandLogo/>
           <span className="brand-name">стройуни<span>ВЕР</span>сал</span>
         </Link>
         <form className="header-search" onSubmit={submitSearch}>
@@ -251,7 +257,7 @@ function CheckoutPage() {
 }
 
 function Footer() {
-  return <footer className="footer" id="contacts"><div className="container footer-grid"><div><Link to="/" className="brand footer-brand"><span className="brand-mark"><span className="brand-tree">✳</span><span className="brand-house">⌂</span></span><span className="brand-name">стройуни<span>ВЕР</span>сал</span></Link><p>Строительные и отделочные материалы, товары для дома и ремонта.</p></div><div><b>Покупателям</b><Link to="/catalog">Каталог</Link><a href="/#advantages">О магазине</a></div><div><b>Контакты</b><span>Телефон уточняется</span><span>Режим работы уточняется</span><small>Реквизиты ИП будут добавлены перед запуском</small></div></div><div className="container copyright">© {new Date().getFullYear()} СтройуниВЕРсал. Информация о товарах уточняется.</div></footer>
+  return <footer className="footer" id="contacts"><div className="container footer-grid"><div><Link to="/" className="brand footer-brand"><BrandLogo/><span className="brand-name">стройуни<span>ВЕР</span>сал</span></Link><p>Строительные и отделочные материалы, товары для дома и ремонта.</p></div><div><b>Покупателям</b><Link to="/catalog">Каталог</Link><a href="/#advantages">О магазине</a></div><div><b>Контакты</b><span>Телефон уточняется</span><span>Режим работы уточняется</span><small>Реквизиты ИП будут добавлены перед запуском</small></div></div><div className="container copyright">© {new Date().getFullYear()} СтройуниВЕРсал. Информация о товарах уточняется.</div></footer>
 }
 
 function Storefront() {
