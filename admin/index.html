@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление ценами · СтройуниВЕРсал</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap head"><b>Стройуни<span>ВЕР</span>сал</b><div class="badge">Тестовая версия</div><button id="logout" hidden type="button">Выйти</button></div></header>
+  <main class="wrap">
+    <h1>Управление ценами</h1>
+    <p class="lede">Изменения сохраняются в тестовом каталоге и не затрагивают сайт магазина.</p>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <form id="login" class="panel" hidden>
+      <h2>Вход в админку</h2>
+      <label>Пароль<input required type="password" id="password" autocomplete="current-password"></label>
+      <button class="primary" type="submit">Войти</button>
+    </form>
+    <div id="workspace" hidden>
+      <section class="panel filters" aria-label="Поиск и фильтры">
+        <label>Название, артикул или код<input type="search" id="search" placeholder="Например, DOMTOK"></label>
+        <label>Категория<select id="category"></select></label>
+        <button id="reload" type="button">Обновить</button>
+      </section>
+      <div class="layout">
+        <section class="panel">
+          <div class="bar"><h2>Товары <small id="count"></small></h2><button id="select" type="button">Отметить найденные</button><button id="clear" type="button">Снять выбор</button></div>
+          <div class="scroller"><table><thead><tr><th scope="col">Выбор</th><th scope="col">Товар</th><th scope="col">Базовая цена</th><th scope="col">Цена для покупателя</th></tr></thead><tbody id="items"></tbody></table></div>
+        </section>
+        <section class="panel bulk">
+          <h2>Изменение цен</h2>
+          <p id="selection"></p>
+          <form id="stage">
+            <label>Действие<select id="mode">
+              <option value="rub">Изменить базу в рублях</option>
+              <option value="percent">Изменить базу в процентах</option>
+              <option value="set">Установить базовую цену</option>
+              <option value="discount">Назначить скидку в процентах</option>
+              <option value="remove-discount">Снять скидку</option>
+              <option value="unknown">Уточнить цену</option>
+            </select></label>
+            <label id="value-wrap"><span id="value-label">Сколько прибавить или вычесть, ₽</span><input id="value" type="text" inputmode="decimal" placeholder="+2 или −3"></label>
+            <label id="until-wrap" hidden>Окончание скидки (необязательно)<input type="datetime-local" id="until"></label>
+            <p class="hint" id="hint"></p>
+            <button type="submit" class="primary" id="stage-btn">Добавить в предпросмотр</button>
+          </form>
+        </section>
+      </div>
+      <section id="draft" class="panel" hidden>
+        <div class="bar"><h2>Предпросмотр <small id="draft-count"></small></h2><button id="reset" type="button">Очистить черновик</button></div>
+        <p>Проверь старые и новые цены. До сохранения цены не меняются.</p>
+        <div class="scroller draft-scroll"><table><thead><tr><th scope="col">Товар</th><th scope="col">Базовая цена</th><th scope="col">Цена для покупателя</th><th scope="col">Скидка</th><th scope="col">Черновик</th></tr></thead><tbody id="changes"></tbody></table></div>
+        <button class="primary" id="save" type="button" disabled>Сохранить цены</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

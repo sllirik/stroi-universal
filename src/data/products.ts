@@ -1,3 +1,4 @@
+import legacy from './legacy-catalog.json'
 import imported from './vk-catalog.json'
 
 export type Product = {
@@ -12,49 +13,6 @@ export type Product = {
   specs: { label: string; value: string }[]
   featured?: boolean
 }
-
-const legacy: Product[] = [
-  {
-    id: 'bram-aups-130',
-    name: 'Насосная станция BRAM AUPS 130',
-    category: 'water',
-    price: 5485,
-    description: 'Насосная станция для водоснабжения дома, дачи и полива участка. Характеристики приведены по материалам предоставленного скриншота сообщества; перед публикацией их необходимо сверить с паспортом производителя.',
-    featured: true,
-    specs: [
-      { label: 'Мощность', value: '0,37 кВт' },
-      { label: 'Максимальная производительность', value: '33 л/мин' },
-      { label: 'Максимальный напор', value: '30 м' },
-      { label: 'Максимальная высота всасывания', value: '5 м' },
-      { label: 'Присоединительный размер', value: '1 дюйм × 1 дюйм' },
-      { label: 'Электрическая сеть', value: '~230 В, 50 Гц' },
-      { label: 'Степень защиты', value: 'IPX4' },
-      { label: 'Класс изоляции', value: 'B' },
-    ],
-  },
-  {
-    id: 'eurocube-1000',
-    name: 'Еврокуб 1000 л',
-    category: 'tanks',
-    price: 10500,
-    description: 'Ёмкость для хранения и транспортировки технических жидкостей. Комплектацию и состояние необходимо уточнить у продавца.',
-    specs: [
-      { label: 'Объём', value: '1000 л' },
-      { label: 'Тип', value: 'IBC-контейнер' },
-    ],
-  },
-  {
-    id: 'ladder-perilla',
-    name: 'Стремянка стальная',
-    category: 'tools',
-    price: 2285,
-    description: 'Стальная стремянка для бытовых и ремонтных работ. Количество ступеней и допустимую нагрузку нужно подтвердить по конкретной модели.',
-    specs: [
-      { label: 'Материал', value: 'Сталь' },
-      { label: 'Назначение', value: 'Бытовое и ремонтное' },
-    ],
-  },
-]
 
 export const catalogSourceUrl = 'https://m.vk.ru/magazinstroyuniversal'
 const highlights = new Set(['vk-029', 'vk-040'])
